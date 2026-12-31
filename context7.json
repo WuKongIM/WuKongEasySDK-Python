@@ -1,0 +1,23 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/wukongim/wukongeasysdk-python",
+  "public_key": "pk_L60ILCRx8vAUTqc0JZ1aw",
+  "projectTitle": "WuKongEasySDK Python (wukong-easy-sdk)",
+  "description": "Official lightweight WuKongIM v3 async Python SDK (`wukong-easy-sdk`) for WebSocket JSON-RPC real-time messaging, AI agent integration, notifications, and streaming events.",
+  "excludeFolders": [
+    ".github",
+    "tests",
+    "scripts"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "uv.lock"
+  ],
+  "rules": [
+    "Install `wukong-easy-sdk==0.1.0` on Python 3.11+ (`from wukong_easy_sdk import AuthOptions, WKIM, WKIMChannelType, WKIMEvent`), and bind each `WKIM` client to a single `asyncio` event loop (`async with im:`).",
+    "Python defaults to Desktop/PC device category (`device_flag = 2`; APP=0, WEB=1, Desktop=2); register the backend token with the exact matching `device_flag`.",
+    "Python method kwargs use `snake_case` (`client_msg_no`), while received message and SENDACK dictionaries preserve camelCase keys (`fromUid`, `channelId`, `channelType`, `messageId`, `messageSeq`, `reasonCode`, `payload`).",
+    "Keep all WuKongIM HTTP API (`:5001`) calls (`/user/token`, `/route`, `/channel*`, `/message/event`) strictly inside a trusted backend; SDK clients connect only to Gateway WebSocket (`ws://127.0.0.1:5200` locally or `wss://` in production).",
+    "Refer to `/wukongim/wukongim` (`https://docs.githubim.com/llms.txt`) for WuKongIM v3 server setup (`wukongim dev`, 256-slot single-node cluster) and official Python EasySDK docs (`https://docs.githubim.com/en/sdk/easy/python/getting-started`)."
+  ]
+}
